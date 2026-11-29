@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - FreshBasket</title>
+  <style>
+    /* Reusing styles for consistency */
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #121212 0%, #abb8d4 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h2 { color: #feca1a; margin-bottom: 1rem; }
+    p.subtitle { color: #888; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+    }
+    input:focus { border-color: #feca1a; }
+    button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1.2rem;
+      background: #feca1a;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch-text { margin-top: 1.5rem; font-size: 0.9rem; color: #aaa; }
+    .switch-text a { color: #feca1a; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <h2>Join FreshBasket</h2>
+    <p class="subtitle">Fresh groceries delivered to your door.</p>
+    <form method="POST" action="/signup">
+    <label>Name:</label>
+    <input type="text" name="name" placeholder="Full Name" required oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '')"/><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required><br>
+
+    <label>Address:</label>
+    <input type="text" name="address" required><br>
+
+    <label>Phone:</label>
+    <input type="tel" name="phone" placeholder="Enter 10-digit number" required maxlength="10" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" title="Enter exactly 10 digits"/><br>
+
+    <label>Password:</label>
+    <input type="password" name="password" required><br>
+
+    <button type="submit">Register</button>
+</form>
+    <p class="switch-text">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</body>
+<script>
+  document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Account Created Successfully!");
+    window.location.href = "home.html"; 
+  });
+</script>
+</html>

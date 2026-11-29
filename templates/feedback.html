@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — FreshBasket</title>
+  <style>
+    :root { 
+      --primary: #2ecc71; 
+      --primary-dark: #27ae60;
+      --bg: #121212; 
+      --card-bg: #1e1e1e; 
+      --text: #ffffff; 
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* --- Header Section --- */
+    header {
+      background-image: url("{{ url_for('static', filename='images/grocery.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      height: 35vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header h1 { font-size: 3.5rem; color: var(--primary); margin: 0; letter-spacing: 1px; }
+    header p { font-size: 1.2rem; opacity: 0.9; margin-top: 10px; }
+
+    /* --- Navigation --- */
+    nav {
+      background-color: #000;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid var(--primary);
+    }
+    .right a {
+    margin-left: auto;
+    }
+    nav a {
+      color: #fff; text-decoration: none; margin: 0 15px;
+      font-weight: bold; transition: 0.3s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    /* --- Main Layout --- */
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .contact-info, .feedback-form {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h2 { color: var(--primary); margin-top: 0; font-size: 1.8rem; }
+
+    .info-item { margin-bottom: 25px; }
+    .info-item h4 { margin: 0 0 5px 0; color: var(--primary); text-transform: uppercase; font-size: 0.8em; letter-spacing: 1px; }
+    .info-item p { margin: 0; font-size: 1.1em; color: #ddd; }
+
+    /* --- Social Buttons --- */
+    .insta-btn {
+      display: flex;
+      align-items: center;
+      background: #252525;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      margin-bottom: 12px;
+      transition: 0.3s;
+      border: 1px solid #444;
+    }
+    .insta-btn:hover {
+      border-color: var(--primary);
+      background: #2a2a2a;
+      transform: translateX(8px);
+    }
+    .insta-btn img { margin-right: 15px; width: 25px; }
+
+    /* --- Form Styling --- */
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, textarea {
+      padding: 15px;
+      border: 1px solid #444;
+      border-radius: 10px;
+      background-color: #111;
+      color: #fff;
+      font-family: inherit;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus { 
+      border-color: var(--primary); 
+      box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); 
+    }
+
+    input[type="submit"] {
+      background-color: var(--primary);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      padding: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    input[type="submit"]:hover {
+      background-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 40px;
+      margin-top: 50px;
+      border-top: 1px solid #222;
+      color: #777;
+    }
+
+    /* --- Responsive Fix --- */
+    @media (max-width: 850px) {
+      .container { grid-template-columns: 1fr; }
+      header h1 { font-size: 2.5rem; }
+    }
+    .footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer p {
+    margin: 0;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.footer strong {
+    font-weight: 600;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! 📢</p>
+  </header>
+
+  <nav>
+     <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('signup') }}">Sign Up</a>
+  </nav>
+
+  <div class="container">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p style="color:#aaa; margin-bottom: 30px;">
+        Have questions about an order or want to provide feedback? Reach out to us through any of the channels below.
+      </p>
+      
+      <div class="info-item">
+        <h4>Email Address</h4>
+        <p>veergavali51@gmail.com</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Phone Numbers</h4>
+        <p>+91 95190 90829<br>+91 75359 54944</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Follow Us on Instagram</h4>
+        <a href="https://www.instagram.com/_sopan_xyz_25_" class="insta-btn" target="_blank">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+          @sopan_xyz_25
+        </a>
+      </div>
+
+      <div class="info-item">
+        <h4>Headquarters</h4>
+        <p>Pune, Maharashtra, India 📍</p>
+      </div>
+    </div>
+
+    <div class="feedback-form">
+      <h2>Send Feedback</h2>
+      <p style="color:#aaa; margin-bottom: 20px;">Your experience matters to us. Let us know how we're doing.</p>
+      <form method="POST" action="/feedback">
+        <input type="text" name="name" placeholder="Full Name" required oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '')"/>
+        <input type="email" name="email" placeholder="Email Address" required />
+        <textarea name="message" rows="6" placeholder="How can we help you?" required></textarea>
+        <input type="submit" value="Submit Message" />
+      </form>
+    </div>
+  </div>
+
+  <footer>
+   
+  </footer>
+  <footer class="footer">
+    <p>©  &copy; 2026 FreshBasket · Pune, India · All rights reserved. | Developed by <strong>Shekhar Veer</strong> & <strong>Sopan Gavali</strong></p>
+</footer>
+</body>
+</html>

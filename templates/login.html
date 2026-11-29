@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - FreshBasket</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      width: 380px;
+      text-align: center;
+    }
+    h2 { color: #feca1a; margin-bottom: 1.5rem; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.8rem 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #fff;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus { border-color: #feca1a; background: rgba(255, 255, 255, 0.15); }
+    button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      background: #feca1a;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+    button:hover { background: #e5b816; transform: translateY(-2px); }
+    .switch-text { margin-top: 1.5rem; font-size: 0.9rem; color: #aaa; }
+    .switch-text a { color: #feca1a; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <form method="POST" action="{{ url_for('login') }}">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required
+    >
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        required
+    >
+
+    <button type="submit">Login</button>
+
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<footer class="footer">
+    <p>© 2026 FreshBasket | Developed by <strong>Shekhar Veer</strong> & <strong>Sopan Gavali</strong></p>
+</footer>
+</body>
+</html>
