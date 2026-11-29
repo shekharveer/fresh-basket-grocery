@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env15/
+
+# Environment variables
+.env
+
+# Database files
+instance/database.db
+URL/urls.db
+
+# Node modules
+node_modules/
